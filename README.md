@@ -1,4 +1,4 @@
-# Posted Consulting
+# 🪩 Posted Consulting
 
 Astro + Tailwind CSS v4 + Keystatic CMS, deployed to Cloudflare. Based on the
 [web-pioneers-keystatic-and-the-cloud](https://github.com/ewuweblab/web-pioneers-keystatic-and-the-cloud) template.
