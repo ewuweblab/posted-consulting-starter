@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { byOrder } from '../lib/content';
+
+// Category order and headings. Keep the values in step with the
+// `category` select in keystatic.config.ts.
+const categories = [
+	{ value: 'services', label: 'Services' },
+	{ value: 'pricing', label: 'Pricing & billing' },
+	{ value: 'about', label: 'About us' },
+];
+
+const faqs = await Promise.all(
+	(await getCollection('faqs')).sort(byOrder).map(async (f) => ({ ...f, Answer: (await render(f)).Content }))
+);
+const groups = categories
+	.map((c) => ({ ...c, items: faqs.filter((f) => f.data.category === c.value) }))
+	.filter((g) => g.items.length > 0);
+---
+
+<BaseLayout title="FAQs" description="Answers to common questions about Posted Consulting's services, pricing and billing.">
+	<PageHeader eyebrow="FAQs" title="Frequently asked questions" />
+
+	<div class="container-page space-y-14">
+		{groups.map((group) => (
+			<section>
+				<h2 class="mb-4 text-xl font-semibold">{group.label}</h2>
+				<div class="divide-y divide-line border-y border-line">
+					{group.items.map(({ data, Answer }) => (
+						<details class="group py-4">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+								{data.question}
+								<span aria-hidden="true" class="text-muted transition group-open:rotate-45">+</span>
+							</summary>
+							<div class="rich-text mt-3 max-w-2xl text-muted"><Answer /></div>
+						</details>
+					))}
+				</div>
+			</section>
+		))}
+	</div>
+
+	<CtaBanner cta={{ heading: 'Still have questions?', body: "Book a complimentary 30-minute consultation and ask us anything.", buttonLabel: 'Book now' }} />
+</BaseLayout>

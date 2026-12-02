@@ -1,0 +1,27 @@
+title: Contact us
+seo:
+  title: Contact Us
+  description: Book a complimentary 30-minute consultation with Posted Consulting.
+subheading: Let's write your success story.
+body: >-
+  New clients get a complimentary 30-minute consultation with our Creative
+  Director, who will be with you every step of the way. Fill out the form to
+  get started.
+form:
+  action: ''
+  interestsLabel: I'm interested in
+  interests:
+    - Business consulting
+    - Social media ads & management
+    - Content creation
+    - Public relations
+    - Web design
+    - Local SEO
+    - Brand development
+    - Event planning
+    - Marketing audit
+  messageLabel: Tell us a little about you
+  consent: >-
+    By submitting your information, you're giving us permission to email and
+    call you. You may unsubscribe at any time.
+  submitLabel: Send

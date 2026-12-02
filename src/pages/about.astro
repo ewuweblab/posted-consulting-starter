@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getAbout, byOrder } from '../lib/content';
+
+const about = await getAbout();
+const { title, lead, image, values, valuesHeading, teamHeading, cta, seo } = about.data;
+const { Content } = await render(about);
+
+const team = await Promise.all(
+	(await getCollection('team')).sort(byOrder).map(async (m) => ({ ...m, Bio: (await render(m)).Content }))
+);
+---
+
+<BaseLayout title={seo?.title || title} description={seo?.description}>
+	<PageHeader eyebrow="About" title={title} lead={lead} />
+
+	{image && (
+		<div class="container-page">
+			<img src={image} alt="" class="aspect-[21/9] w-full rounded-card object-cover" />
+		</div>
+	)}
+
+	<Section>
+		<div class="rich-text max-w-2xl text-lg">
+			<Content />
+		</div>
+	</Section>
+
+	{values.length > 0 && (
+		<Section heading={valuesHeading} subtle>
+			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+				{values.map((v) => (
+					<li>
+						<h3 class="font-semibold">{v.title}</h3>
+						<p class="mt-2 text-sm text-muted">{v.description}</p>
+					</li>
+				))}
+			</ul>
+		</Section>
+	)}
+
+	{team.length > 0 && (
+		<Section heading={teamHeading}>
+			<div class="grid gap-12">
+				{team.map(({ data, Bio }) => (
+					<article class="grid gap-8 md:grid-cols-3">
+						{data.photo ? (
+							<img src={data.photo} alt={data.name} class="aspect-[4/5] w-full rounded-card object-cover" loading="lazy" />
+						) : (
+							<div class="flex aspect-[4/5] w-full items-center justify-center rounded-card bg-subtle text-4xl font-semibold text-muted" aria-hidden="true">
+								{data.name.split(' ').map((n) => n[0]).join('')}
+							</div>
+						)}
+						<div class="md:col-span-2">
+							<h3 class="text-2xl font-semibold">{data.name}</h3>
+							{data.role && <p class="text-muted">{data.role}</p>}
+							<div class="rich-text mt-4"><Bio /></div>
+						</div>
+					</article>
+				))}
+			</div>
+		</Section>
+	)}
+
+	<CtaBanner cta={cta} />
+</BaseLayout>

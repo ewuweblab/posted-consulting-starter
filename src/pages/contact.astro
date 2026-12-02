@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getContact, getSettings, resolveHref } from '../lib/content';
+
+const page = await getContact();
+const { contact } = await getSettings();
+const bookHref = await resolveHref();
+const form = page.form;
+---
+
+<BaseLayout title={page.seo?.title || page.title} description={page.seo?.description}>
+	<PageHeader eyebrow="Contact" title={page.title} lead={page.subheading} />
+
+	<div class="container-page grid gap-12 pb-8 md:grid-cols-5">
+		<div class="space-y-6 md:col-span-2">
+			{page.body && <p class="text-muted">{page.body}</p>}
+			<dl class="space-y-4 text-sm">
+				{contact?.email && <div><dt class="text-muted">Email</dt><dd><a class="hover:text-brand" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>}
+				{contact?.phone && <div><dt class="text-muted">Phone</dt><dd><a class="hover:text-brand" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a></dd></div>}
+				{contact?.address && <div><dt class="text-muted">Office</dt><dd class="whitespace-pre-line">{contact.address}</dd></div>}
+			</dl>
+			<a href={bookHref} class="btn btn-secondary" target="_blank" rel="noopener">Book a free consultation</a>
+		</div>
+
+		<div class="md:col-span-3">
+			{form?.action ? (
+				<form action={form.action} method="post" class="space-y-5 rounded-card border border-line p-6 sm:p-8">
+					<div class="grid gap-5 sm:grid-cols-2">
+						<label class="block text-sm">
+							<span class="mb-1 block font-medium">Name</span>
+							<input name="name" required autocomplete="name" class="field" />
+						</label>
+						<label class="block text-sm">
+							<span class="mb-1 block font-medium">Email</span>
+							<input name="email" type="email" required autocomplete="email" class="field" />
+						</label>
+						<label class="block text-sm sm:col-span-2">
+							<span class="mb-1 block font-medium">Phone</span>
+							<input name="phone" type="tel" autocomplete="tel" class="field" />
+						</label>
+					</div>
+
+					{form.interests.length > 0 && (
+						<fieldset>
+							<legend class="mb-2 text-sm font-medium">{form.interestsLabel || 'Interested in'}</legend>
+							<div class="grid gap-2 text-sm sm:grid-cols-2">
+								{form.interests.map((option) => (
+									<label class="flex items-center gap-2">
+										<input type="checkbox" name="interests" value={option} class="accent-brand" />
+										{option}
+									</label>
+								))}
+							</div>
+						</fieldset>
+					)}
+
+					<label class="block text-sm">
+						<span class="mb-1 block font-medium">{form.messageLabel || 'Message'}</span>
+						<textarea name="message" rows="5" required class="field"></textarea>
+					</label>
+
+					{form.consent && <p class="text-xs text-muted">{form.consent}</p>}
+					<button type="submit" class="btn btn-primary">{form.submitLabel || 'Send'}</button>
+				</form>
+			) : (
+				<div class="rounded-card border border-dashed border-line p-8 text-center">
+					<p class="text-muted">Send us a note and we'll be in touch.</p>
+					{contact?.email && <a href={`mailto:${contact.email}`} class="btn btn-primary mt-4">Email us</a>}
+				</div>
+			)}
+		</div>
+	</div>
+</BaseLayout>

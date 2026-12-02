@@ -1,0 +1,36 @@
+seo:
+  title: Posted Consulting – Posted. Published. Perfected.
+  description: >-
+    Spokane social media management, public relations, event planning and SEO
+    for local businesses.
+hero:
+  heading: Building your local business builds our community.
+  subheading: >-
+    Posted Consulting is a team of creatives, strategists and media people
+    helping Inland Northwest businesses grow. You don't have to do it alone.
+  primaryLabel: Book a free consultation
+  primaryHref: ''
+  secondaryLabel: Learn more
+  secondaryHref: /about
+intro:
+  heading: Meet. Greet. Repeat.
+  body: >-
+    Meet new customers, greet the regulars and keep the conversation going.
+    Our community is made of hard workers, dreamers and thinkers, and we're
+    here to help yours grow.
+highlights:
+  - title: Local first
+    body: We live and work in Spokane and Coeur d'Alene, and we know the market.
+  - title: You stay in control
+    body: Nothing is posted without your approval.
+  - title: One per industry
+    body: We work with one client per industry at a time, so you never share us with a competitor.
+servicesHeading: What we do
+showTestimonials: true
+cta:
+  heading: Book a complimentary 30-minute consultation
+  body: >-
+    We'll talk through your current marketing strategy, brainstorm ideas and
+    find ways to help you grow.
+  buttonLabel: Book now
+  buttonHref: ''

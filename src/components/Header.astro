@@ -1,0 +1,41 @@
+---
+import { getSettings, resolveHref, isExternal } from '../lib/content';
+
+const settings = await getSettings();
+const bookHref = await resolveHref();
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
+const isActive = (href: string) => href !== '/' && (path === href || path.startsWith(`${href}/`));
+---
+
+<header class="border-b border-line">
+	<div class="container-page flex h-16 items-center justify-between gap-6">
+		<a href="/" class="font-display text-lg font-semibold tracking-tight">{settings.siteName}</a>
+
+		<nav aria-label="Main" class="hidden items-center gap-6 md:flex">
+			{settings.navigation.map((item) => (
+				<a
+					href={item.href}
+					class:list={['text-sm transition hover:text-ink', isActive(item.href) ? 'text-ink font-medium' : 'text-muted']}
+					aria-current={isActive(item.href) ? 'page' : undefined}
+				>
+					{item.label}
+				</a>
+			))}
+			<a href={bookHref} class="btn btn-primary" {...(isExternal(bookHref) && { target: '_blank', rel: 'noopener' })}>Book now</a>
+		</nav>
+
+		<!-- Mobile menu: no JavaScript, just <details> -->
+		<details class="group relative md:hidden">
+			<summary class="cursor-pointer list-none rounded-md px-2 py-1 text-sm font-medium [&::-webkit-details-marker]:hidden">
+				<span class="group-open:hidden">Menu</span>
+				<span class="hidden group-open:inline">Close</span>
+			</summary>
+			<nav aria-label="Main" class="absolute right-0 z-10 mt-3 flex w-56 flex-col gap-1 rounded-card border border-line bg-surface p-2 shadow-lg">
+				{settings.navigation.map((item) => (
+					<a href={item.href} class="rounded-md px-3 py-2 text-sm hover:bg-subtle">{item.label}</a>
+				))}
+				<a href={bookHref} class="btn btn-primary mt-1">Book now</a>
+			</nav>
+		</details>
+	</div>
+</header>

@@ -1,0 +1,34 @@
+---
+// Pages from the "Other pages" collection in Keystatic, served at /<slug>.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+
+export async function getStaticPaths() {
+	const pages = await getCollection('pages');
+	return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, lead, image, showNewsletter, seo } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={seo?.title || title} description={seo?.description || lead}>
+	<PageHeader title={title} lead={lead} />
+
+	{image && (
+		<div class="container-page">
+			<img src={image} alt="" class="aspect-[21/9] w-full rounded-card object-cover" />
+		</div>
+	)}
+
+	<div class="container-page">
+		<div class="rich-text max-w-2xl">
+			<Content />
+		</div>
+	</div>
+
+	{showNewsletter && <NewsletterForm />}
+</BaseLayout>

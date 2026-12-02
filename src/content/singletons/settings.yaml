@@ -1,0 +1,37 @@
+siteName: Posted Consulting
+tagline: Posted. Published. Perfected.
+description: >-
+  Posted Consulting is a Spokane social media, public relations and marketing
+  agency helping local businesses across the Inland Northwest grow.
+bookingUrl: https://calendly.com/postedconsultingllc/30min
+navigation:
+  - label: Services
+    href: /services
+  - label: FAQs
+    href: /faqs
+  - label: About
+    href: /about
+  - label: Contact
+    href: /contact
+  - label: Hosted X Posted
+    href: /hosted-x-posted
+contact:
+  email: workwithus@postedconsulting.com
+  phone: (208) 820-4208
+  address: |-
+    304 W. Pacific Ave. Suite 210
+    Spokane, WA 99201
+social:
+  - platform: facebook
+    url: https://www.facebook.com/postedconsulting/
+  - platform: instagram
+    url: https://www.instagram.com/postedconsulting/
+  - platform: linkedin
+    url: https://www.linkedin.com/company/postedconsulting
+newsletter:
+  heading: We'll keep you "posted."
+  body: >-
+    Subscribe for advertising resources, freebies and news from the Posted
+    Consulting team.
+  formAction: ''
+  consent: By signing up you agree to receive emails from Posted Consulting.

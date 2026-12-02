@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { byOrder } from '../../lib/content';
+
+const services = (await getCollection('services')).sort(byOrder);
+---
+
+<BaseLayout title="Services" description="Social media, public relations, event planning and SEO services in Spokane.">
+	<PageHeader eyebrow="Services" title="How we can help" lead="Pick what you need, or let us build a plan around your goals and budget." />
+
+	<div class="container-page divide-y divide-line border-t border-line">
+		{services.map((s) => (
+			<section class="grid gap-6 py-12 md:grid-cols-3">
+				<div>
+					<h2 class="text-2xl font-semibold">
+						<a href={`/services/${s.id}`} class="hover:text-brand">{s.data.title}</a>
+					</h2>
+					<p class="mt-2 text-sm text-muted">{s.data.summary}</p>
+					<a href={`/services/${s.id}`} class="mt-4 inline-block text-sm font-medium text-brand">
+						View {s.data.title.toLowerCase()} &rarr;
+					</a>
+				</div>
+				<ul class="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 md:col-span-2">
+					{s.data.offerings.map((o) => <li class="border-b border-line pb-2">{o.name}</li>)}
+				</ul>
+			</section>
+		))}
+	</div>
+
+	<CtaBanner
+		cta={{
+			heading: "Let's build something great together.",
+			body: 'New clients get a complimentary 30-minute consultation.',
+			buttonLabel: 'Book an appointment',
+		}}
+	/>
+</BaseLayout>

@@ -1,0 +1,11 @@
+# Old WordPress URLs → new pages (Cloudflare Workers static assets)
+/about-posted-consulting/ /about 301
+/about-posted-consulting /about 301
+/contact-posted-consulting/ /contact 301
+/contact-posted-consulting /contact 301
+/faqs/ /faqs 301
+/services/ /services 301
+/social-media-services/ /services/social-media-services 301
+/social-media-services /services/social-media-services 301
+/services/public-relations-services/ /services/public-relations-services 301
+/hosted-x-posted/ /hosted-x-posted 301

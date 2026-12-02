@@ -1,0 +1,47 @@
+---
+import { getSettings } from '../lib/content';
+
+const settings = await getSettings();
+const { contact, social, navigation, siteName, tagline } = settings;
+const platformNames: Record<string, string> = {
+	facebook: 'Facebook',
+	instagram: 'Instagram',
+	linkedin: 'LinkedIn',
+	x: 'X',
+	tiktok: 'TikTok',
+	youtube: 'YouTube',
+};
+---
+
+<footer class="mt-24 border-t border-line bg-subtle text-sm">
+	<div class="container-page grid gap-10 py-12 sm:grid-cols-3">
+		<div>
+			<p class="font-display text-base font-semibold">{siteName}</p>
+			{tagline && <p class="mt-1 text-muted">{tagline}</p>}
+		</div>
+
+		<nav aria-label="Footer">
+			<ul class="space-y-2">
+				{navigation.map((item) => (
+					<li><a href={item.href} class="text-muted hover:text-ink">{item.label}</a></li>
+				))}
+			</ul>
+		</nav>
+
+		<div class="space-y-2 text-muted">
+			{contact?.address && <address class="whitespace-pre-line not-italic">{contact.address}</address>}
+			{contact?.phone && <p><a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="hover:text-ink">{contact.phone}</a></p>}
+			{contact?.email && <p><a href={`mailto:${contact.email}`} class="hover:text-ink">{contact.email}</a></p>}
+			{social.length > 0 && (
+				<ul class="flex flex-wrap gap-x-4 gap-y-1 pt-2">
+					{social.map((s) => (
+						<li><a href={s.url} class="hover:text-ink" rel="noopener" target="_blank">{platformNames[s.platform] ?? s.platform}</a></li>
+					))}
+				</ul>
+			)}
+		</div>
+	</div>
+	<div class="container-page border-t border-line py-6 text-muted">
+		&copy; {new Date().getFullYear()} {siteName}
+	</div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+	entry: CollectionEntry<'caseStudies'>;
+}
+const { entry } = Astro.props;
+const { title, client, cost, results, image } = entry.data;
+const { Content } = await render(entry);
+---
+
+<article class="rounded-card border border-line p-6 sm:p-8">
+	<p class="eyebrow">Case study</p>
+	<h3 class="mt-2 text-2xl font-semibold">{title}</h3>
+	<dl class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+		{client && <div><dt class="text-muted">Client</dt><dd>{client}</dd></div>}
+		{cost && <div><dt class="text-muted">Cost</dt><dd>{cost}</dd></div>}
+	</dl>
+	{image && <img src={image} alt="" class="mt-6 aspect-video w-full rounded-card object-cover" loading="lazy" />}
+	{results.length > 0 && (
+		<ul class="mt-6 grid gap-4 sm:grid-cols-3">
+			{results.map((r) => (
+				<li class="rounded-card bg-subtle p-4">
+					<p class="text-2xl font-semibold text-brand">{r.value}</p>
+					<p class="text-sm text-muted">{r.label}</p>
+				</li>
+			))}
+		</ul>
+	)}
+	<div class="rich-text mt-6 text-muted">
+		<Content />
+	</div>
+</article>

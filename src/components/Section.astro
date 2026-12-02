@@ -1,0 +1,24 @@
+---
+interface Props {
+	heading?: string | null;
+	eyebrow?: string | null;
+	intro?: string | null;
+	/** Use the alternate background colour */
+	subtle?: boolean;
+	class?: string;
+}
+const { heading, eyebrow, intro, subtle = false, class: className } = Astro.props;
+---
+
+<section class:list={['py-16 sm:py-20', subtle && 'bg-subtle', className]}>
+	<div class="container-page">
+		{(heading || eyebrow) && (
+			<header class="mb-10 max-w-2xl">
+				{eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+				{heading && <h2 class="text-3xl font-semibold">{heading}</h2>}
+				{intro && <p class="mt-4 text-muted">{intro}</p>}
+			</header>
+		)}
+		<slot />
+	</div>
+</section>

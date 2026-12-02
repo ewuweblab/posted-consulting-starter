@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import TestimonialCard from '../../components/TestimonialCard.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+
+export async function getStaticPaths() {
+	const services = await getCollection('services');
+	return services.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, badge, image, offerings, features, cta, seo } = entry.data;
+const { Content } = await render(entry);
+
+const testimonials = (await getCollection('testimonials')).filter((t) => t.data.services.includes(entry.id));
+const caseStudies = (await getCollection('caseStudies')).filter((c) => c.data.service === entry.id);
+---
+
+<BaseLayout title={seo?.title || title} description={seo?.description || summary}>
+	<PageHeader eyebrow="Services" title={title} lead={summary}>
+		{badge && <p class="mt-6 inline-block rounded-full bg-subtle px-4 py-1.5 text-sm text-muted">{badge}</p>}
+	</PageHeader>
+
+	{image && (
+		<div class="container-page">
+			<img src={image} alt="" class="aspect-[21/9] w-full rounded-card object-cover" />
+		</div>
+	)}
+
+	<Section heading={offerings.length > 0 ? "What's included" : null}>
+		{offerings.length > 0 && (
+			<ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+				{offerings.map((o) => (
+					<li class="border-t border-line pt-4">
+						<h3 class="font-semibold">{o.name}</h3>
+						{o.description && <p class="mt-1 text-sm text-muted">{o.description}</p>}
+					</li>
+				))}
+			</ul>
+		)}
+		<div class="rich-text mt-10 max-w-2xl empty:hidden">
+			<Content />
+		</div>
+	</Section>
+
+	{features.length > 0 && (
+		<Section heading="Why clients love working with us" subtle>
+			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+				{features.map((f) => (
+					<li>
+						<h3 class="font-semibold">{f.title}</h3>
+						<p class="mt-2 text-sm text-muted">{f.description}</p>
+					</li>
+				))}
+			</ul>
+		</Section>
+	)}
+
+	{caseStudies.length > 0 && (
+		<Section>
+			<div class="grid gap-6">
+				{caseStudies.map((c) => <CaseStudy entry={c} />)}
+			</div>
+		</Section>
+	)}
+
+	{testimonials.length > 0 && (
+		<Section heading="What clients say">
+			<div class="grid gap-4 md:grid-cols-2">
+				{testimonials.map((t) => <TestimonialCard {...t.data} />)}
+			</div>
+		</Section>
+	)}
+
+	<CtaBanner cta={cta} />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import { resolveHref, isExternal } from '../lib/content';
+
+interface Props {
+	cta?: { heading?: string | null; body?: string | null; buttonLabel?: string | null; buttonHref?: string | null } | null;
+}
+const { cta } = Astro.props;
+const href = await resolveHref(cta?.buttonHref);
+---
+
+{cta?.heading && (
+	<section class="container-page py-16">
+		<div class="rounded-card bg-brand px-6 py-12 text-center text-brand-contrast sm:px-12">
+			<h2 class="mx-auto max-w-xl text-3xl font-semibold">{cta.heading}</h2>
+			{cta.body && <p class="mx-auto mt-4 max-w-xl opacity-80">{cta.body}</p>}
+			<a
+				href={href}
+				class="btn mt-8 bg-brand-contrast text-brand hover:opacity-90"
+				{...(isExternal(href) && { target: '_blank', rel: 'noopener' })}
+			>
+				{cta.buttonLabel || 'Book now'}
+			</a>
+		</div>
+	</section>
+)}

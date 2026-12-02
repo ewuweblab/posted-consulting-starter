@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getSettings } from '../lib/content';
+
+const { navigation } = await getSettings();
+---
+
+<BaseLayout title="Page not found">
+	<PageHeader eyebrow="404" title="We couldn't find that page." lead="It may have moved when we updated our site. Try one of these instead:">
+		<ul class="mt-8 flex flex-wrap gap-3">
+			<li><a href="/" class="btn btn-primary">Home</a></li>
+			{navigation.map((item) => <li><a href={item.href} class="btn btn-secondary">{item.label}</a></li>)}
+		</ul>
+	</PageHeader>
+</BaseLayout>

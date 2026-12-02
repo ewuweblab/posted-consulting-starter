@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { getHome, getSettings, resolveHref, isExternal, byOrder } from '../lib/content';
+
+const home = await getHome();
+const settings = await getSettings();
+const services = (await getCollection('services')).sort(byOrder);
+const testimonials = home.showTestimonials
+	? (await getCollection('testimonials')).filter((t) => t.data.featured)
+	: [];
+
+const { hero, intro, highlights } = home;
+const primaryHref = await resolveHref(hero.primaryHref);
+---
+
+<BaseLayout title={home.seo?.title} description={home.seo?.description}>
+	<!-- Hero -->
+	<section class="container-page grid items-center gap-10 py-16 sm:py-24 md:grid-cols-2">
+		<div class:list={[!hero.image && 'md:col-span-2 max-w-3xl']}>
+			{settings.tagline && <p class="eyebrow mb-4">{settings.tagline}</p>}
+			<h1 class="text-4xl font-semibold sm:text-6xl">{hero.heading}</h1>
+			{hero.subheading && <p class="mt-6 max-w-2xl text-lg text-muted">{hero.subheading}</p>}
+			<div class="mt-8 flex flex-wrap gap-3">
+				{hero.primaryLabel && (
+					<a href={primaryHref} class="btn btn-primary" {...(isExternal(primaryHref) && { target: '_blank', rel: 'noopener' })}>
+						{hero.primaryLabel}
+					</a>
+				)}
+				{hero.secondaryLabel && hero.secondaryHref && (
+					<a href={hero.secondaryHref} class="btn btn-secondary">{hero.secondaryLabel}</a>
+				)}
+			</div>
+		</div>
+		{hero.image && <img src={hero.image} alt="" class="aspect-[4/3] w-full rounded-card object-cover" />}
+	</section>
+
+	<!-- Intro + highlights -->
+	{(intro?.heading || highlights.length > 0) && (
+		<Section heading={intro?.heading} intro={intro?.body} subtle>
+			{highlights.length > 0 && (
+				<ul class="grid gap-8 sm:grid-cols-3">
+					{highlights.map((h) => (
+						<li>
+							<h3 class="font-semibold">{h.title}</h3>
+							<p class="mt-2 text-sm text-muted">{h.body}</p>
+						</li>
+					))}
+				</ul>
+			)}
+		</Section>
+	)}
+
+	<!-- Services -->
+	{services.length > 0 && (
+		<Section heading={home.servicesHeading}>
+			<div class="grid gap-4 sm:grid-cols-2">
+				{services.map((s) => (
+					<ServiceCard title={s.data.title} summary={s.data.summary} href={`/services/${s.id}`} />
+				))}
+			</div>
+		</Section>
+	)}
+
+	<!-- Testimonials -->
+	{testimonials.length > 0 && (
+		<Section heading="What clients say" subtle>
+			<div class="grid gap-4 md:grid-cols-2">
+				{testimonials.map((t) => <TestimonialCard {...t.data} />)}
+			</div>
+		</Section>
+	)}
+
+	<CtaBanner cta={home.cta} />
+	<NewsletterForm />
+</BaseLayout>

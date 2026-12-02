@@ -1,0 +1,21 @@
+---
+import { getSettings } from '../lib/content';
+
+// Renders nothing until a form action URL is set in Site settings → Newsletter.
+const { newsletter } = await getSettings();
+---
+
+{newsletter?.formAction && (
+	<section class="container-page py-16">
+		<div class="mx-auto max-w-xl text-center">
+			{newsletter.heading && <h2 class="text-2xl font-semibold">{newsletter.heading}</h2>}
+			{newsletter.body && <p class="mt-3 text-muted">{newsletter.body}</p>}
+			<form action={newsletter.formAction} method="post" class="mt-6 flex flex-col gap-3 sm:flex-row">
+				<label for="newsletter-email" class="sr-only">Email address</label>
+				<input id="newsletter-email" type="email" name="email" required placeholder="you@example.com" class="field flex-1" />
+				<button type="submit" class="btn btn-primary">Sign up</button>
+			</form>
+			{newsletter.consent && <p class="mt-3 text-xs text-muted">{newsletter.consent}</p>}
+		</div>
+	</section>
+)}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Keystatic's config isn't markup; keep words like "table" from becoming CSS. */
+@source not "../../keystatic.config.ts";
+
+/* ------------------------------------------------------------------
+   Design tokens — the one place to re-theme the site.
+   Each token becomes a Tailwind utility: --color-brand → bg-brand,
+   text-brand, border-brand; --font-display → font-display; etc.
+   ------------------------------------------------------------------ */
+@theme {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--font-display: var(--font-sans);
+
+	--color-brand: oklch(0.45 0.12 260); /* buttons, links, accents */
+	--color-brand-contrast: oklch(1 0 0); /* text on brand backgrounds */
+	--color-ink: oklch(0.21 0.01 260); /* body text */
+	--color-muted: oklch(0.5 0.01 260); /* secondary text */
+	--color-line: oklch(0.91 0.005 260); /* borders and dividers */
+	--color-surface: oklch(1 0 0); /* page background */
+	--color-subtle: oklch(0.975 0.003 260); /* alternate section background */
+
+	--radius-card: 0.75rem;
+}
+
+@layer base {
+	html {
+		@apply scroll-smooth;
+	}
+	body {
+		@apply bg-surface font-sans text-ink antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display tracking-tight text-balance;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-brand;
+	}
+}
+
+@layer components {
+	/* Page width container */
+	.container-page {
+		@apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+	}
+
+	/* Buttons: use together, e.g. class="btn btn-primary" */
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition;
+	}
+	.btn-primary {
+		@apply bg-brand text-brand-contrast hover:opacity-90;
+	}
+	.btn-secondary {
+		@apply border border-line hover:border-ink;
+	}
+
+	/* Small uppercase label above headings */
+	.eyebrow {
+		@apply text-xs font-semibold tracking-widest text-brand uppercase;
+	}
+
+	/* Form fields */
+	.field {
+		@apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:border-brand focus:outline-none;
+	}
+
+	/* Rich text from Keystatic (Markdoc fields). Wrap rendered <Content /> in .rich-text */
+	.rich-text {
+		@apply leading-relaxed;
+	}
+	.rich-text > * + * {
+		@apply mt-4;
+	}
+	.rich-text h2 {
+		@apply mt-10 text-2xl font-semibold;
+	}
+	.rich-text h3 {
+		@apply mt-8 text-xl font-semibold;
+	}
+	.rich-text ul {
+		@apply list-disc pl-6;
+	}
+	.rich-text ol {
+		@apply list-decimal pl-6;
+	}
+	.rich-text li + li {
+		@apply mt-1;
+	}
+	.rich-text a {
+		@apply text-brand underline underline-offset-2;
+	}
+	.rich-text blockquote {
+		@apply border-l-2 border-brand pl-4 text-muted italic;
+	}
+	.rich-text img {
+		@apply rounded-card;
+	}
+	.rich-text hr {
+		@apply my-8 border-line;
+	}
+}
